@@ -28,26 +28,32 @@ examples online.
 ## App Shape
 
 - `src/app/page.tsx` is the homepage.
+- `src/app/sponsor/page.tsx` is the YouTube sponsorship page.
 - `src/app/youtube/page.tsx` and `src/app/linkedin/page.tsx` are Kit lead
   magnet pages.
-- `src/app/resources/page.tsx` is the post-signup resources page.
-- `src/components/kit-form.tsx` posts to Kit.
+- `src/app/resources/page.tsx` is the post-signup Blueprint resources page.
+- `src/components/kit-form.tsx` posts to Kit on the lead magnet routes.
+- `src/components/trusted-logos.tsx` renders the monochrome `Trusted by` strip.
 - `src/lib/constants.ts` stores canonical external links and the Kit form id.
 - `src/app/globals.css` owns theme tokens, font variables, and shared type
   helpers.
 
 ## Current Strategy
 
-The homepage should feel like a minimal, cinematic creator site.
+The homepage should feel like a minimal, cinematic creator site aligned with
+`100xengineering.com`.
 
 Primary jobs:
 
 - show Owain as a real person building a one-person AI business
-- drive serious builders to the Kit newsletter
-- point people toward YouTube and AI Engineer
+- route free traffic to `https://100xengineering.com/start` for free courses
+  and the free developer community
+- point people toward `100x Engineering`, YouTube, Gradient Work, and `/sponsor`
 - keep the free skills lead magnets working
 
-Do not turn this into a SaaS landing page or a generic AI startup page.
+Do not add a newsletter signup to the homepage or hardcode individual YouTube
+videos that go stale. Do not turn this into a SaaS landing page or a generic AI
+startup page.
 
 ## Design Direction
 
@@ -61,6 +67,8 @@ Keep the design:
 
 Avoid:
 
+- eyebrow labels and colored status dots above headings
+- mixing sans and italic serif words inside headlines
 - decorative AI-looking gradients, blobs, grids, glows, or fake depth
 - huge hero text that dominates the video
 - generic AI hype language
@@ -77,27 +85,23 @@ Use the existing homepage type helpers where possible:
 - `measure`
 - `measure-wide`
 
-The homepage is the most current design reference. The lead magnet pages and
-resources page still contain older one-off text sizing and older visual choices.
-Do not copy those patterns into new homepage work.
-
 ## Content
 
 Use simple, direct language.
 
-The current positioning:
+The current tagline:
 
-> I am building a one-person AI business and teaching developers how to use AI
-> to build real software, grow useful products, work for themselves, and build
-> AI systems that make you unstoppable.
+> I help people master Agentic Coding, build AI systems and software to grow
+> their business, and turn technical skills into income.
 
 When editing copy, keep it grounded in Owain's actual work:
 
-- AI engineering
-- YouTube education
-- practical developer workflows
-- AI Engineer
-- free agent skills
+- Agentic Coding and AI engineering
+- `100x Engineering` (`100xengineering.com`) and free starter hub
+  (`100xengineering.com/start`)
+- YouTube education and live builds
+- Gradient Work agency work
+- open-source tools (`Machinist`, `Blueprint`, `Airtime`)
 - one-person business building
 
 Do not invent metrics, stories, testimonials, claims, URLs, or product details.
@@ -106,8 +110,10 @@ Do not invent metrics, stories, testimonials, claims, URLs, or product details.
 
 Current important assets:
 
-- `public/hero-bg.mp4` is the homepage video background.
-- `public/owain-gradient.jpg` is the homepage portrait.
+- `public/hero-bg.mp4` is the homepage video background (keep `bg-black` behind
+  it with no `poster` attribute so reloads do not flash an unrelated photo).
+- `public/owain-portrait.jpg` is the current studio portrait from
+  `100xengineering.com`.
 
 Keep images and video lightweight. Do not add large media without checking file
 size and page impact.
@@ -117,6 +123,7 @@ size and page impact.
 For normal changes, run:
 
 ```bash
+bunx tsc --noEmit
 bun run build
 ```
 
@@ -125,8 +132,8 @@ For visual or typography changes:
 - run the dev server
 - check `http://localhost:3000`
 - verify desktop and mobile
-- check for clipping, overflow, awkward line breaks, unreadable text, and console
-  errors
+- check for clipping, overflow, awkward line breaks, unreadable text, focus
+  visibility, and console errors
 
 If Turbopack serves stale CSS, stop the dev server, remove `.next`, and restart:
 

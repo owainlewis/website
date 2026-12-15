@@ -11,10 +11,25 @@ import {
   LINKS,
 } from "@/lib/constants";
 
+const SPONSOR_TITLE = "Sponsor YouTube | Owain Lewis";
+const SPONSOR_DESCRIPTION =
+  "Partner with Owain Lewis on YouTube to reach working software engineers, technical founders, and AI builders through real production builds.";
+
 export const metadata: Metadata = {
-  title: "Sponsor YouTube | Owain Lewis",
-  description:
-    "Partner with Owain Lewis on YouTube to reach working software engineers, technical founders, and AI builders through real production builds.",
+  title: SPONSOR_TITLE,
+  description: SPONSOR_DESCRIPTION,
+  openGraph: {
+    title: SPONSOR_TITLE,
+    description: SPONSOR_DESCRIPTION,
+    url: "/sponsor",
+    siteName: "Owain Lewis",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SPONSOR_TITLE,
+    description: SPONSOR_DESCRIPTION,
+  },
 };
 
 const FORMATS = [
@@ -93,7 +108,7 @@ export default function SponsorPage() {
                 fill
                 sizes="(min-width: 1024px) 42vw, 94vw"
                 className="object-cover"
-                priority
+                preload
               />
             </div>
           </div>

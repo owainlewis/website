@@ -18,8 +18,6 @@ export const CONTACT = {
 export const LINKS = {
   engineering: "https://100xengineering.com",
   start: "https://100xengineering.com/start",
-  skool: "https://www.skool.com/100x",
-  freeSkool: "https://www.skool.com/ai-developer",
   gradientWork: "https://gradientwork.com",
   airtime: "https://useairtime.com",
   youtube: "https://youtube.com/@owainlewis",
@@ -32,24 +30,18 @@ export const LINKS = {
 
 export const FEATURED_VIDEOS = [
   {
-    index: "01",
     title: "I Built an Agentic Software Factory with Codex and Claude Code",
     views: "100K+ views",
-    duration: "20 min",
     href: "https://www.youtube.com/watch?v=AbpyqAfxZ8c",
   },
   {
-    index: "02",
     title: "I Built A Self-Improving AI Software Factory",
     views: "82K+ views",
-    duration: "14 min",
     href: "https://www.youtube.com/watch?v=ZDOTYfJBuLw",
   },
   {
-    index: "03",
     title: "Google's NEW Approach to Spec-Driven Development with Claude Code",
     views: "67K+ views",
-    duration: "23 min",
     href: "https://www.youtube.com/watch?v=oob6rG9pTCo",
   },
 ] as const;

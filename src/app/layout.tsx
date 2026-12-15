@@ -16,12 +16,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`https://${BRAND.personalDomain}`),
   title: `${BRAND.name} | ${BRAND.brandName}`,
   description: BRAND.tagline,
   openGraph: {
     title: `${BRAND.name} | ${BRAND.brandName}`,
     description: BRAND.tagline,
-    url: `https://${BRAND.personalDomain}`,
+    url: "/",
     siteName: BRAND.name,
     type: "website",
   },

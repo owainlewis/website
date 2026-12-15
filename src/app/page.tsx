@@ -55,76 +55,78 @@ const WORK_ROWS = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-dvh overflow-x-hidden bg-night text-bone">
-      {/* Hero */}
-      <section className="grain relative min-h-[min(74svh,620px)] overflow-hidden bg-black">
-        <video
-          className="absolute inset-0 h-full w-full object-cover opacity-70"
-          src="/hero-bg.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,12,10,0.92)_0%,rgba(7,12,10,0.72)_50%,rgba(7,12,10,0.24)_100%)]"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,rgba(7,12,10,1),rgba(7,12,10,0))]"
-          aria-hidden="true"
-        />
-
+    <div className="relative min-h-dvh overflow-x-hidden bg-night text-bone">
+      <header className="absolute inset-x-0 top-0 z-20">
         <SiteNav activePath="/" />
+      </header>
 
-        <div className="relative z-10 mx-auto flex min-h-[calc(min(74svh,620px)-4.5rem)] max-w-[1080px] items-center px-5 pb-14 pt-8 sm:px-8 sm:pb-16 sm:pt-10">
-          <div className="max-w-[40rem]">
-            <h1 className="type-display text-bone">
-              <span className="block">One person.</span>
-              <span className="block">100x systems.</span>
-            </h1>
+      <main>
+        {/* Hero */}
+        <section className="grain relative min-h-[min(74svh,620px)] overflow-hidden bg-black pt-18">
+          <video
+            className="absolute inset-0 h-full w-full object-cover opacity-70"
+            src="/hero-bg.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,12,10,0.92)_0%,rgba(7,12,10,0.72)_50%,rgba(7,12,10,0.24)_100%)]"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,rgba(7,12,10,1),rgba(7,12,10,0))]"
+            aria-hidden="true"
+          />
 
-            <p className="type-lead measure mt-6 text-bone/85">
-              {BRAND.tagline}
-            </p>
+          <div className="relative z-10 mx-auto flex min-h-[calc(min(74svh,620px)-4.5rem)] max-w-[1080px] items-center px-5 pb-14 pt-8 sm:px-8 sm:pb-16 sm:pt-10">
+            <div className="max-w-[40rem]">
+              <h1 className="type-display text-bone">
+                <span className="block">One person.</span>
+                <span className="block">100x systems.</span>
+              </h1>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a
-                href={LINKS.start}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="type-small inline-flex items-center justify-center gap-2 rounded-md bg-lime px-5 py-3 font-semibold text-night transition-colors hover:bg-[#dcf780]"
-              >
-                <span>Start for free</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
+              <p className="type-lead measure mt-6 text-bone/85">
+                {BRAND.tagline}
+              </p>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
-                  href={LINKS.engineering}
+                  href={LINKS.start}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="type-small font-medium text-bone/85 underline decoration-moss-strong underline-offset-4 transition-colors hover:text-bone hover:decoration-bone"
+                  className="type-small inline-flex items-center justify-center gap-2 rounded-md bg-lime px-5 py-3 font-semibold text-night transition-colors hover:bg-[#dcf780]"
                 >
-                  Join 100x Engineering
+                  <span>Start for free</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
 
-                <a
-                  href={LINKS.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="type-small font-medium text-bone/85 underline decoration-moss-strong underline-offset-4 transition-colors hover:text-bone hover:decoration-bone"
-                >
-                  Watch YouTube
-                </a>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <a
+                    href={LINKS.engineering}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="type-small font-medium text-bone/85 underline decoration-moss-strong underline-offset-4 transition-colors hover:text-bone hover:decoration-bone"
+                  >
+                    Join 100x Engineering
+                  </a>
+
+                  <a
+                    href={LINKS.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="type-small font-medium text-bone/85 underline decoration-moss-strong underline-offset-4 transition-colors hover:text-bone hover:decoration-bone"
+                  >
+                    Watch YouTube
+                  </a>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <main>
         <TrustedLogos surface="ivory" />
 
         {/* Where to find my work */}

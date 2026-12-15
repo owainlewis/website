@@ -21,10 +21,7 @@ const LOGOS = [
   {
     name: "Linear",
     render: () => (
-      <span
-        className="inline-flex items-center gap-2 text-[19px] font-semibold tracking-[-0.03em] leading-none"
-        aria-label="Linear"
-      >
+      <span className="inline-flex items-center gap-2 text-[19px] font-semibold tracking-[-0.03em] leading-none">
         <svg
           viewBox="0 0 24 24"
           className="h-[19px] w-[19px]"

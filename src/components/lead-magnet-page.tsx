@@ -22,7 +22,7 @@ const SKILL_POINTS = [
   },
 ] as const;
 
-export function LeadMagnetPage({ source }: { source: "YouTube" | "LinkedIn" }) {
+export function LeadMagnetPage() {
   return (
     <div className="min-h-dvh overflow-x-hidden bg-night text-bone">
       <SiteNav bordered />
@@ -66,7 +66,7 @@ export function LeadMagnetPage({ source }: { source: "YouTube" | "LinkedIn" }) {
               fill
               sizes="(min-width: 1024px) 360px, 90vw"
               className="object-cover object-top"
-              priority
+              preload
             />
           </div>
         </div>

@@ -82,9 +82,16 @@ body {
   color: var(--bone);
 }
 
-:focus-visible {
-  outline: 2px solid var(--bone);
-  outline-offset: 3px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus-ring, var(--bone));
+    outline-offset: 3px;
+  }
+
+  .bg-ivory,
+  .bg-paper-surface {
+    --focus-ring: var(--ink);
+  }
 }
 
 /* Shared type helpers aligned with 100x Engineering scale */

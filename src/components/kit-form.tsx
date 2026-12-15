@@ -26,7 +26,7 @@ export function KitForm({
         placeholder="you@company.com"
         required
         aria-label="Email address"
-        className={`type-small min-w-0 flex-1 rounded-md px-4 py-3.5 transition-colors focus:outline-none ${
+        className={`type-small min-w-0 flex-1 rounded-md px-4 py-3.5 transition-colors ${
           isDark
             ? "border border-moss-strong bg-forest text-bone placeholder:text-sage/70 focus:border-bone"
             : "border border-ivory-rule-strong bg-paper-surface text-ink placeholder:text-stone-muted focus:border-deep-green"

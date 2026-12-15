@@ -3,10 +3,25 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { LINKS } from "@/lib/constants";
 
+const RESOURCES_TITLE = "Blueprint Free Agent Skills | Owain Lewis";
+const RESOURCES_DESCRIPTION =
+  "The Claude Code and Codex agent skills that power every project I ship. Free on GitHub.";
+
 export const metadata: Metadata = {
-  title: "Blueprint Free Agent Skills | Owain Lewis",
-  description:
-    "The Claude Code and Codex agent skills that power every project I ship. Free on GitHub.",
+  title: RESOURCES_TITLE,
+  description: RESOURCES_DESCRIPTION,
+  openGraph: {
+    title: RESOURCES_TITLE,
+    description: RESOURCES_DESCRIPTION,
+    url: "/resources",
+    siteName: "Owain Lewis",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: RESOURCES_TITLE,
+    description: RESOURCES_DESCRIPTION,
+  },
 };
 
 const SKILLS = [
@@ -201,9 +216,9 @@ export default function ResourcesPage() {
             <p className="type-small font-mono text-bone/75">
               100xengineering.com
             </p>
-            <h3 className="mt-2 text-xl font-bold tracking-[-0.02em] text-bone">
+            <h2 className="mt-2 text-xl font-bold tracking-[-0.02em] text-bone">
               Master agentic engineering.
-            </h3>
+            </h2>
             <p className="type-small mt-2.5 text-bone/85">
               Hands-on courses, Build Lab repositories, and weekly live
               workshops on Skool.
@@ -216,9 +231,9 @@ export default function ResourcesPage() {
             className="rounded-[6px] border border-moss bg-forest p-7 transition-colors hover:bg-pine"
           >
             <p className="type-small font-mono text-sage">gradientwork.com</p>
-            <h3 className="mt-2 text-xl font-bold tracking-[-0.02em] text-bone">
+            <h2 className="mt-2 text-xl font-bold tracking-[-0.02em] text-bone">
               Get AI built for your business.
-            </h3>
+            </h2>
             <p className="type-small mt-2.5 text-sage">
               Production AI systems and automated operations designed and
               shipped for your team.

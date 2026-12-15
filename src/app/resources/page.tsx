@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteNav } from "@/components/site-nav";
 import { LINKS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Your Free Skills — Owain Lewis",
-  description: "The Claude Code skills that power every project I ship. Free.",
+  title: "Blueprint Free Agent Skills | Owain Lewis",
+  description:
+    "The Claude Code and Codex agent skills that power every project I ship. Free on GitHub.",
 };
 
 const SKILLS = [
@@ -58,8 +61,7 @@ const SKILLS = [
   {
     command: "/blueprint:branch",
     name: "Branch",
-    description:
-      "Create a traceable Git branch for the current task.",
+    description: "Create a traceable Git branch for the current task.",
   },
   {
     command: "/blueprint:commit",
@@ -77,178 +79,155 @@ const SKILLS = [
 
 export default function ResourcesPage() {
   return (
-    <div className="relative">
-      <div className="dot-grid absolute inset-0 opacity-30" />
+    <div className="min-h-dvh overflow-x-hidden bg-night text-bone">
+      <SiteNav bordered />
 
-      <div className="relative mx-auto max-w-3xl px-6 py-16 sm:py-24">
+      <main className="mx-auto max-w-[920px] px-5 py-14 sm:px-8 sm:py-20">
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/15 text-foreground text-[13px] font-medium mb-7">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M3 8l3.5 3.5L13 4"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            You&apos;re in — here are your skills
-          </div>
-
-          <h1 className="font-serif text-[clamp(1.85rem,4vw,2.85rem)] tracking-[-0.02em] leading-[1.08] mb-5">
-            Blueprint: <em className="italic">agent skills</em> to build better
-            software with AI.
+        <section>
+          <h1 className="type-title text-bone">
+            Agent skills to build better software with AI.
           </h1>
-
-          <p className="text-[17px] text-secondary max-w-lg mx-auto leading-[1.65] mb-6">
-            The exact skills I use to spec, build, review, and ship every
-            project. Install once, use them forever, and check back — new
-            skills are added regularly.
+          <p className="type-lead measure mt-5 text-sage">
+            The exact skills I use to spec, build, review, and ship real
+            projects. Works with Claude Code, Codex, and Pi.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted mb-9">
-            <span>Works with</span>
-            <span className="text-foreground font-medium">Claude Code</span>
-            <span className="text-border">·</span>
-            <span className="text-foreground font-medium">Codex</span>
-            <span className="text-border">·</span>
-            <span className="text-foreground font-medium">Pi</span>
-          </div>
-
-          <a
-            href={LINKS.blueprint}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-accent text-foreground font-semibold rounded-full hover:brightness-95 transition-all text-[15px]"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="currentColor"
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href={LINKS.blueprint}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="type-small inline-flex items-center justify-center rounded-md bg-lime px-5 py-3 font-semibold text-night transition-colors hover:bg-[#dcf780]"
             >
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-            </svg>
-            Get Blueprint on GitHub
-          </a>
-        </div>
-
-        {/* Install instructions */}
-        <div className="bg-foreground text-white rounded-2xl p-6 sm:p-8 mb-16">
-          <h2 className="font-serif text-[22px] tracking-[-0.01em] mb-3">
-            Quick install.
-          </h2>
-          <p className="text-white/60 text-[15px] leading-[1.65] mb-5">
-            Install with the skills CLI. Works with Claude Code, Codex, Pi —
-            and any agent that supports the agent skills spec.
-          </p>
-          <div className="bg-white/[0.06] rounded-lg p-4 font-mono text-[13px] text-white/80 overflow-x-auto mb-3">
-            npx skills add owainlewis/blueprint
+              Get Blueprint on GitHub
+            </a>
+            <a
+              href={LINKS.engineering}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="type-small inline-flex items-center justify-center rounded-md border border-moss-strong px-5 py-3 font-medium text-bone transition-colors hover:border-bone hover:bg-forest"
+            >
+              Explore 100x Engineering
+            </a>
           </div>
-          <p className="text-white/50 text-[13px] font-mono mb-2">
-            <span className="text-white/30">Update later:</span> npx skills update
+        </section>
+
+        {/* Quick Install */}
+        <section className="mt-14 rounded-[6px] border border-moss bg-forest p-6 sm:p-8">
+          <h2 className="text-xl font-bold tracking-[-0.02em] text-bone">
+            Quick install
+          </h2>
+          <p className="type-small mt-2 text-sage">
+            Install with the skills CLI. Works with Claude Code, Codex, Pi, and
+            any agent supporting the agent skills spec.
           </p>
 
-          <div className="border-t border-white/10 pt-5 mt-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/40 mb-2">
-              One extra step for browser-verify
+          <pre className="mt-5 overflow-x-auto rounded-md border border-moss bg-night p-4 font-mono text-[13px] text-bone">
+            <code>npx skills add owainlewis/blueprint</code>
+          </pre>
+          <p className="mt-3 font-mono text-[12px] text-sage">
+            Update later: <code className="text-bone">npx skills update</code>
+          </p>
+
+          <div className="mt-6 border-t border-moss pt-6">
+            <p className="type-small font-medium text-bone">
+              Optional: Chrome DevTools MCP for browser-verify
             </p>
-            <p className="text-white/60 text-[14px] leading-[1.65] mb-4">
-              The <code className="font-mono text-white/80 bg-white/[0.06] px-1.5 py-0.5 rounded text-[12px]">browser-verify</code>{" "}
-              skill needs the Chrome DevTools MCP server. Add it once for your
-              agent:
+            <p className="type-small mt-1.5 text-sage">
+              Add the Chrome DevTools MCP server once if you want your agent to
+              verify browser UI:
             </p>
-            <div className="space-y-2">
-              <div className="bg-white/[0.06] rounded-lg p-4 font-mono text-[13px] text-white/80 overflow-x-auto">
-                claude mcp add chrome-devtools --scope user npx chrome-devtools-mcp@latest
-              </div>
-              <div className="bg-white/[0.06] rounded-lg p-4 font-mono text-[13px] text-white/80 overflow-x-auto">
-                codex mcp add chrome-devtools -- npx chrome-devtools-mcp@latest
-              </div>
+            <div className="mt-4 space-y-2.5">
+              <pre className="overflow-x-auto rounded-md border border-moss bg-night p-3.5 font-mono text-[12.5px] text-bone">
+                <code>
+                  claude mcp add chrome-devtools --scope user npx
+                  chrome-devtools-mcp@latest
+                </code>
+              </pre>
+              <pre className="overflow-x-auto rounded-md border border-moss bg-night p-3.5 font-mono text-[12.5px] text-bone">
+                <code>
+                  codex mcp add chrome-devtools -- npx
+                  chrome-devtools-mcp@latest
+                </code>
+              </pre>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* All skills */}
-        <p className="eyebrow mb-3">The skills</p>
-        <h2 className="font-serif text-[clamp(1.5rem,2.6vw,1.85rem)] tracking-[-0.02em] leading-[1.2] mb-8">
-          All eleven skills.
-        </h2>
+        {/* All 11 Skills */}
+        <section className="mt-16">
+          <div className="border-t border-moss pt-7">
+            <h2 className="text-2xl font-bold tracking-[-0.025em] text-bone sm:text-3xl">
+              What&apos;s included
+            </h2>
+          </div>
 
-        <div className="space-y-4 mb-16">
-          {SKILLS.map((skill, i) => (
-            <div
-              key={skill.command}
-              className="bg-card border border-border rounded-xl p-6"
-            >
-              <div className="flex items-start gap-4">
-                <span className="font-mono text-[12px] text-muted pt-0.5 tabular-nums">
+          <div className="mt-8 border-t border-moss">
+            {SKILLS.map((skill, i) => (
+              <div
+                key={skill.command}
+                className="grid grid-cols-[2.25rem_1fr] gap-4 border-b border-moss py-5"
+              >
+                <span className="pt-1 font-mono text-xs tabular-nums text-sage">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-3 mb-2">
-                    <h3 className="font-serif text-[19px] tracking-[-0.01em]">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3 className="text-[17px] font-bold tracking-[-0.015em] text-bone">
                       {skill.name}
                     </h3>
-                    <code className="text-[12px] font-mono text-foreground bg-accent/15 px-2 py-0.5 rounded">
+                    <code className="rounded border border-moss bg-forest px-2 py-0.5 font-mono text-[12px] text-sage">
                       {skill.command}
                     </code>
                   </div>
-                  <p className="text-[15px] text-secondary leading-[1.65]">
+                  <p className="type-small mt-2 text-sage">
                     {skill.description}
                   </p>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
 
-        {/* Next steps */}
-        <div className="border-t border-border pt-16">
-          <div className="text-center mb-8">
-            <p className="eyebrow mb-3">Next</p>
-            <h2 className="font-serif text-[clamp(1.5rem,2.6vw,1.85rem)] tracking-[-0.02em] leading-[1.2]">
-              Want to go deeper?
-            </h2>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <a
-              href={LINKS.community}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group bg-foreground text-white rounded-xl p-6 hover:shadow-xl hover:shadow-foreground/10 transition-all"
-            >
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent font-medium mb-3">
-                AI Engineer
-              </p>
-              <h3 className="font-serif text-[20px] tracking-[-0.01em] mb-2">
-                Master AI engineering, with people doing it.
-              </h3>
-              <p className="text-[14px] text-white/60 leading-[1.65]">
-                Live builds, code reviews, courses, and project templates for
-                engineers shipping real AI systems.
-              </p>
-            </a>
-            <a
-              href={LINKS.gradientWork}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group bg-card border border-border rounded-xl p-6 hover:border-foreground/20 transition-colors"
-            >
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-secondary font-medium mb-3">
-                Agency
-              </p>
-              <h3 className="font-serif text-[20px] tracking-[-0.01em] mb-2">
-                Get AI built for your business.
-              </h3>
-              <p className="text-[14px] text-secondary leading-[1.65]">
-                Production AI systems designed, built, and shipped in weeks.
-              </p>
-            </a>
-          </div>
-        </div>
-      </div>
+        {/* Next Steps */}
+        <section className="mt-16 grid gap-5 sm:grid-cols-2">
+          <a
+            href={LINKS.engineering}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="grain rounded-[6px] bg-deep-green p-7 transition-opacity hover:opacity-95"
+          >
+            <p className="type-small font-mono text-bone/75">
+              100xengineering.com
+            </p>
+            <h3 className="mt-2 text-xl font-bold tracking-[-0.02em] text-bone">
+              Master agentic engineering.
+            </h3>
+            <p className="type-small mt-2.5 text-bone/85">
+              Hands-on courses, Build Lab repositories, and weekly live
+              workshops on Skool.
+            </p>
+          </a>
+          <a
+            href={LINKS.gradientWork}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-[6px] border border-moss bg-forest p-7 transition-colors hover:bg-pine"
+          >
+            <p className="type-small font-mono text-sage">gradientwork.com</p>
+            <h3 className="mt-2 text-xl font-bold tracking-[-0.02em] text-bone">
+              Get AI built for your business.
+            </h3>
+            <p className="type-small mt-2.5 text-sage">
+              Production AI systems and automated operations designed and
+              shipped for your team.
+            </p>
+          </a>
+        </section>
+      </main>
+
+      <SiteFooter />
     </div>
   );
 }

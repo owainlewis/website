@@ -1,23 +1,13 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans, Instrument_Serif, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import Script from "next/script";
+import { BRAND } from "@/lib/constants";
 import "./globals.css";
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  variable: "--font-bricolage-grotesque",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  weight: "400",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -26,22 +16,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Owain Lewis | AI Engineering",
-  description:
-    "Owain Lewis teaches serious builders how to build real software with AI through YouTube, Kit, and AI Engineer.",
+  title: `${BRAND.name} | ${BRAND.brandName}`,
+  description: BRAND.tagline,
   openGraph: {
-    title: "Owain Lewis | AI Engineering",
-    description:
-      "Practical AI engineering for serious builders.",
-    url: "https://owainlewis.com",
-    siteName: "Owain Lewis",
+    title: `${BRAND.name} | ${BRAND.brandName}`,
+    description: BRAND.tagline,
+    url: `https://${BRAND.personalDomain}`,
+    siteName: BRAND.name,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Owain Lewis | AI Engineering",
-    description:
-      "Practical AI engineering for serious builders.",
+    title: `${BRAND.name} | ${BRAND.brandName}`,
+    description: BRAND.tagline,
   },
 };
 
@@ -53,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${dmSans.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
         <Script
@@ -69,7 +56,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col bg-night text-bone font-sans">
         {children}
       </body>
     </html>

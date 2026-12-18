@@ -1,223 +1,296 @@
-import { KitForm } from "@/components/kit-form";
-import { LINKS } from "@/lib/constants";
 import Image from "next/image";
+import Link from "next/link";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteNav } from "@/components/site-nav";
+import { TrustedLogos } from "@/components/trusted-logos";
+import { BRAND, LINKS } from "@/lib/constants";
 
-const NAV_LINKS = [
-  { label: "YouTube", href: LINKS.youtube },
-  { label: "Instagram", href: LINKS.instagram },
-  { label: "Newsletter", href: "#newsletter" },
-  { label: "AI Engineer", href: LINKS.community },
-] as const;
-
-const ROUTES = [
+const WORK_ROWS = [
+  {
+    label: "Membership",
+    title: "100x Engineering",
+    description:
+      "Courses, Build Lab repositories, and weekly live workshops for developers mastering AI coding agents.",
+    cta: "100xengineering.com",
+    href: LINKS.engineering,
+    external: true,
+  },
+  {
+    label: "Free",
+    title: "Free courses & developer community",
+    description:
+      "Get access to free courses, code from my videos, and my free developer community.",
+    cta: "100xengineering.com/start",
+    href: LINKS.start,
+    external: true,
+  },
   {
     label: "YouTube",
-    text: "Deep technical videos on building real software with AI.",
+    title: "Weekly live builds",
+    description:
+      "Long-form walkthroughs building real production software and AI systems with coding agents.",
+    cta: "youtube.com/@owainlewis",
     href: LINKS.youtube,
+    external: true,
   },
   {
-    label: "Newsletter",
-    text: "Personal notes from building a one-person AI business.",
-    href: "#newsletter",
+    label: "Agency",
+    title: "Gradient Work",
+    description:
+      "Done-for-you AI systems and production software designed, built, and shipped for businesses.",
+    cta: "gradientwork.com",
+    href: LINKS.gradientWork,
+    external: true,
   },
   {
-    label: "AI Engineer",
-    text: "The community for developers building useful software with AI.",
-    href: LINKS.community,
+    label: "Partnerships",
+    title: "Sponsor YouTube",
+    description:
+      "Feature your developer tool, model, or AI platform inside a live production build.",
+    cta: "Sponsorship details",
+    href: "/sponsor",
+    external: false,
   },
 ] as const;
 
 export default function HomePage() {
   return (
-    <main className="min-h-dvh overflow-x-hidden bg-background text-foreground">
-      <section className="relative min-h-svh overflow-hidden text-white">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          src="/hero-bg.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 bg-foreground/24" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,26,26,0.62),rgba(26,26,26,0.3)_48%,rgba(26,26,26,0.02))]" />
+    <div className="relative min-h-dvh overflow-x-hidden bg-night text-bone">
+      <header className="absolute inset-x-0 top-0 z-20">
+        <SiteNav activePath="/" />
+      </header>
 
-        <nav className="relative z-10">
-          <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between px-5 sm:px-8">
-            <a href="/" className="type-small font-semibold">
-              Owain Lewis
-            </a>
-            <div className="hidden items-center gap-7 sm:flex">
-              {NAV_LINKS.map((link) => (
+      <main>
+        {/* Hero */}
+        <section className="grain relative min-h-[min(74svh,620px)] overflow-hidden bg-black pt-18">
+          <video
+            className="absolute inset-0 h-full w-full object-cover opacity-70"
+            src="/hero-bg.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,12,10,0.92)_0%,rgba(7,12,10,0.72)_50%,rgba(7,12,10,0.24)_100%)]"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_top,rgba(7,12,10,1),rgba(7,12,10,0))]"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 mx-auto flex min-h-[calc(min(74svh,620px)-4.5rem)] max-w-[1080px] items-center px-5 pb-14 pt-8 sm:px-8 sm:pb-16 sm:pt-10">
+            <div className="max-w-[40rem]">
+              <h1 className="type-display text-bone">
+                <span className="block">One person.</span>
+                <span className="block">100x systems.</span>
+              </h1>
+
+              <p className="type-lead measure mt-6 text-bone/85">
+                {BRAND.tagline}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
-                  key={link.label}
-                  href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    link.href.startsWith("http")
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className="type-small text-white/70 transition-colors hover:text-white"
+                  href={LINKS.start}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="type-small inline-flex items-center justify-center gap-2 rounded-md bg-lime px-5 py-3 font-semibold text-night transition-colors hover:bg-[#dcf780]"
                 >
-                  {link.label}
+                  <span>Start for free</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
-              ))}
+
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <a
+                    href={LINKS.engineering}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="type-small font-medium text-bone/85 underline decoration-moss-strong underline-offset-4 transition-colors hover:text-bone hover:decoration-bone"
+                  >
+                    Join 100x Engineering
+                  </a>
+
+                  <a
+                    href={LINKS.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="type-small font-medium text-bone/85 underline decoration-moss-strong underline-offset-4 transition-colors hover:text-bone hover:decoration-bone"
+                  >
+                    Watch YouTube
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
-        </nav>
+        </section>
 
-        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-[1180px] items-center px-5 pb-10 sm:px-8">
-          <div className="w-full max-w-[calc(100vw-2.5rem)] sm:max-w-[56rem]">
-            <p className="type-body mb-5 measure text-white/68">
-              Practical AI engineering for serious builders.
-            </p>
-            <h1 className="type-display max-w-[56rem] font-display font-medium [text-wrap:balance]">
-              <span className="block sm:hidden">Building a one-person</span>
-              <span className="block sm:hidden">AI business.</span>
-              <span className="hidden sm:block">
-                Building a one-person AI business.
-              </span>
-            </h1>
-            <p className="type-lead mt-6 measure-wide text-white/[0.78]">
-              <span className="block sm:hidden">
-                I teach developers to
-              </span>
-              <span className="block sm:hidden">
-                build real software with AI,
-              </span>
-              <span className="block sm:hidden">
-                grow useful products, work for themselves,
-              </span>
-              <span className="block sm:hidden">
-                and build unstoppable systems.
-              </span>
-              <span className="hidden sm:block">
-                I teach developers how to use AI to build real software, grow
-                useful products, work for themselves, and build AI systems that
-                make you unstoppable.
-              </span>
-            </p>
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <TrustedLogos surface="ivory" />
+
+        {/* Where to find my work */}
+        <section
+          id="work"
+          className="bg-ivory text-ink"
+        >
+          <div className="mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
+            <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-16">
+              <h2 className="type-title text-ink">Where to find my work.</h2>
+              <p className="type-body text-stone">
+                Everything I teach comes from real production software and AI
+                systems I build and run every day.
+              </p>
+            </div>
+
+            <div className="mt-10 border-t border-ivory-rule">
+              {WORK_ROWS.map((row) => {
+                const rowClassName =
+                  "group grid gap-3 border-b border-ivory-rule py-6 transition-colors hover:bg-paper-surface sm:px-4 md:grid-cols-[9rem_1fr_auto] md:items-baseline md:gap-8";
+
+                const inner = (
+                  <>
+                    <span className="type-small font-medium text-stone-muted">
+                      {row.label}
+                    </span>
+
+                    <div className="min-w-0">
+                      <h3 className="text-xl font-bold tracking-[-0.02em] text-ink">
+                        {row.title}
+                      </h3>
+                      <p className="type-small mt-1.5 max-w-[42rem] text-stone">
+                        {row.description}
+                      </p>
+                    </div>
+
+                    <span className="type-small inline-flex items-center gap-1.5 font-medium text-deep-green md:justify-end">
+                      <span>{row.cta}</span>
+                      <span
+                        className="transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      >
+                        {row.external ? "↗" : "→"}
+                      </span>
+                    </span>
+                  </>
+                );
+
+                return row.external ? (
+                  <a
+                    key={row.title}
+                    href={row.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={rowClassName}
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <Link key={row.title} href={row.href} className={rowClassName}>
+                    {inner}
+                  </Link>
+                );
+              })}
+            </div>
+
+            <p className="type-small mt-8 text-stone">
+              Open-source tools I build and use:{" "}
               <a
-                href="#newsletter"
-                className="type-small inline-flex w-fit items-center justify-center rounded-full bg-white px-5 py-3 font-semibold text-foreground transition hover:bg-white/88"
-              >
-                Join the newsletter
-              </a>
-              <a
-                href={LINKS.youtube}
+                href={LINKS.machinist}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="type-small font-semibold text-white/78 underline decoration-white/22 underline-offset-8 transition hover:text-white hover:decoration-white"
+                className="font-medium text-ink underline decoration-ivory-rule-strong underline-offset-4 transition-colors hover:decoration-ink"
               >
-                Watch YouTube
+                Machinist
               </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="newsletter" className="bg-background">
-        <div className="mx-auto grid max-w-[1180px] gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.72fr_1fr] lg:items-center">
-          <div className="relative aspect-[4/5] overflow-hidden bg-surface lg:aspect-[5/6]">
-            <Image
-              src="/owain-gradient.jpg"
-              alt="Owain Lewis"
-              fill
-              sizes="(min-width: 1024px) 34vw, 90vw"
-              className="object-cover"
-            />
-          </div>
-
-          <div className="max-w-2xl">
-            <p className="type-body mb-4 text-secondary">
-              The newsletter
-            </p>
-            <h2 className="type-title font-display font-semibold [text-wrap:balance]">
-              Follow the build.
-            </h2>
-            <p className="type-lead mt-6 measure text-secondary">
-              A personal weekly note on building a one-person AI business,
-              using AI to do better work, and turning real builds into useful
-              systems.
-            </p>
-            <div className="mt-8 max-w-xl">
-              <KitForm buttonText="Get the email" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-background">
-        <div className="mx-auto max-w-[1180px] px-5 pb-10 sm:px-8 sm:pb-16">
-          <div className="grid gap-8 border-t border-border pt-10 sm:grid-cols-3 sm:pt-14">
-            {ROUTES.map((route) => (
+              ,{" "}
+              <Link
+                href="/resources"
+                className="font-medium text-ink underline decoration-ivory-rule-strong underline-offset-4 transition-colors hover:decoration-ink"
+              >
+                Blueprint agent skills
+              </Link>
+              , and{" "}
               <a
-                key={route.label}
-                href={route.href}
-                target={route.href.startsWith("http") ? "_blank" : undefined}
-                rel={
-                  route.href.startsWith("http") ? "noopener noreferrer" : undefined
-                }
-                className="group"
+                href={LINKS.airtime}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-ink underline decoration-ivory-rule-strong underline-offset-4 transition-colors hover:decoration-ink"
               >
-                <h3 className="type-body font-semibold">
-                  {route.label}
-                </h3>
-                <p className="type-small mt-3 max-w-sm text-secondary group-hover:text-foreground">
-                  {route.text}
-                </p>
+                Airtime
               </a>
-            ))}
+              .
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="bg-background">
-        <div className="mx-auto max-w-[1180px] px-5 pb-16 sm:px-8 sm:pb-24">
-          <p className="type-lead measure text-secondary">
-            Looking for the free agent skills? Get them from{" "}
-            <a
-              href={LINKS.start}
-              className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
-            >
-              AI Engineer
-            </a>
-            .
-          </p>
-        </div>
-      </section>
+        {/* About & Free Start CTA */}
+        <section
+          id="about"
+          className="border-t border-ivory-rule bg-paper-surface text-ink"
+        >
+          <div className="mx-auto max-w-[1080px] px-5 py-16 sm:px-8 sm:py-24">
+            <div className="grid gap-12 lg:grid-cols-[0.62fr_1fr] lg:items-center lg:gap-16">
+              <div className="relative aspect-square max-w-[340px] overflow-hidden rounded-[6px] border border-ivory-rule bg-ivory">
+                <Image
+                  src="/owain-portrait.jpg"
+                  alt="Owain Lewis"
+                  fill
+                  sizes="(min-width: 1024px) 340px, 85vw"
+                  className="object-cover object-top"
+                />
+              </div>
 
-      <footer className="border-t border-border bg-background">
-        <div className="type-small mx-auto flex max-w-[1180px] flex-col gap-4 px-5 py-8 text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>&copy; {new Date().getFullYear()} Owain Lewis</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <a href={LINKS.youtube} className="transition hover:text-foreground">
-              YouTube
-            </a>
-            <a
-              href={LINKS.instagram}
-              className="transition hover:text-foreground"
-            >
-              Instagram
-            </a>
-            <a
-              href={LINKS.newsletter}
-              className="transition hover:text-foreground"
-            >
-              Newsletter
-            </a>
-            <a
-              href={LINKS.linkedin}
-              className="transition hover:text-foreground"
-            >
-              LinkedIn
-            </a>
+              <div className="max-w-xl">
+                <h2 className="type-title text-ink">Hi, I&apos;m Owain</h2>
+                <p className="type-body mt-5 text-stone">
+                  I&apos;ve spent 20 years in software engineering, including
+                  Principal Engineer and Director of Engineering roles at Oracle
+                  and work at the BBC, and have worked with engineers from
+                  Microsoft, Amazon, Netflix, and Google.
+                </p>
+                <p className="type-body mt-3 text-stone">
+                  Today I run a one-person AI business and teach builders
+                  through{" "}
+                  <a
+                    href={LINKS.engineering}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-ink underline decoration-ivory-rule-strong underline-offset-4 transition-colors hover:decoration-ink"
+                  >
+                    100x Engineering
+                  </a>
+                  . Start with free courses, video code, and my free developer
+                  community.
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <a
+                    href={LINKS.start}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="type-small inline-flex items-center justify-center gap-2 rounded-md bg-deep-green px-6 py-3.5 font-semibold text-bone transition-colors hover:bg-deep-green-hover"
+                  >
+                    <span>Start for free</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+
+                  <a
+                    href={LINKS.engineering}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="type-small font-medium text-ink underline decoration-ivory-rule-strong underline-offset-4 transition-colors hover:decoration-ink"
+                  >
+                    Visit 100xengineering.com
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </footer>
-    </main>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
   );
 }

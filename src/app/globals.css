@@ -1,94 +1,152 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf8;
-  --foreground: #1a1a1a;
-  --card: #ffffff;
-  --accent: #c8e250;
-  --border: #e8e8e4;
-  --text-secondary: #64645e;
-  --text-muted: #a0a098;
-  --surface: #f2f2ee;
+  /* 100x Engineering dual-surface palette: obsidian + warm monograph paper */
+  --night: #070c0a;
+  --forest: #0e1613;
+  --pine: #141f1b;
+  --moss: #1e2d27;
+  --moss-strong: #2d4239;
+  --deep-green: #143b2e;
+  --deep-green-hover: #0d2b21;
+  --sage: #9db0a6;
+  --bone: #f2efe8;
+  --ivory: #faf9f5;
+  --paper-surface: #ffffff;
+  --ink: #111714;
+  --stone: #414d47;
+  --stone-muted: #68756e;
+  --ivory-rule: #e2dfd6;
+  --ivory-rule-strong: #cbc7bc;
+  --lime: #cef067;
+
+  /* Semantic aliases */
+  --background: var(--night);
+  --foreground: var(--bone);
+  --surface: var(--forest);
+  --surface-raised: var(--pine);
+  --border: var(--moss);
+  --muted: var(--sage);
+  --accent: var(--lime);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @theme inline {
+  --color-night: var(--night);
+  --color-forest: var(--forest);
+  --color-pine: var(--pine);
+  --color-moss: var(--moss);
+  --color-moss-strong: var(--moss-strong);
+  --color-deep-green: var(--deep-green);
+  --color-deep-green-hover: var(--deep-green-hover);
+  --color-sage: var(--sage);
+  --color-bone: var(--bone);
+  --color-ivory: var(--ivory);
+  --color-paper-surface: var(--paper-surface);
+  --color-ink: var(--ink);
+  --color-stone: var(--stone);
+  --color-stone-muted: var(--stone-muted);
+  --color-ivory-rule: var(--ivory-rule);
+  --color-ivory-rule-strong: var(--ivory-rule-strong);
+  --color-lime: var(--lime);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-accent: var(--accent);
-  --color-border: var(--border);
-  --color-secondary: var(--text-secondary);
-  --color-muted: var(--text-muted);
   --color-surface: var(--surface);
-  --font-sans: var(--font-dm-sans);
-  --font-display: var(--font-bricolage-grotesque);
-  --font-serif: var(--font-instrument-serif);
-  --font-mono: var(--font-geist-mono);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+
+  --font-sans: "Helvetica Neue", var(--font-inter), Helvetica, Arial, sans-serif;
+  --font-display: "Helvetica Neue", var(--font-inter), Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
 }
 
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  letter-spacing: 0;
+  background: var(--night);
+  color: var(--bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+::selection {
+  background: var(--deep-green);
+  color: var(--bone);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus-ring, var(--bone));
+    outline-offset: 3px;
+  }
+
+  .bg-ivory,
+  .bg-paper-surface {
+    --focus-ring: var(--ink);
+  }
+}
+
+/* Shared type helpers aligned with 100x Engineering scale */
 .type-small {
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .type-body {
   font-size: 1rem;
-  line-height: 1.62;
+  line-height: 1.6;
 }
 
 .type-lead {
-  font-size: clamp(1.125rem, 1.7vw, 1.3125rem);
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
   line-height: 1.55;
 }
 
 .type-title {
-  font-size: clamp(2.125rem, 4.2vw, 3.4375rem);
-  line-height: 1.14;
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .type-display {
-  font-size: clamp(2rem, 3.1vw, 2.75rem);
-  line-height: 1.08;
+  font-size: clamp(2.5rem, 5.4vw, 4.35rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  text-wrap: balance;
 }
 
 .measure {
-  max-width: 36rem;
+  max-width: 38rem;
 }
 
 .measure-wide {
   max-width: 44rem;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
+/* Subtle film grain matching Owain's video grade and brand book */
+.grain {
+  position: relative;
+  isolation: isolate;
 }
 
-.eyebrow::before {
+.grain::after {
   content: "";
-  width: 24px;
-  height: 1px;
-  background: var(--accent);
-}
-
-.eyebrow-light {
-  color: rgba(255, 255, 255, 0.7);
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 5;
 }
